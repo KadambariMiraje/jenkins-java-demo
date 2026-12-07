@@ -20,5 +20,12 @@ pipeline {
                 sh 'java Hello'
             }
         }
+	stage('Test') {
+    		steps {
+        	   sh 'echo "Testing Java application..."'
+        	   sh 'test -f Hello.class'
+        	   sh 'echo "Test passed!"'
+    	    }
+	}
     }
 }
