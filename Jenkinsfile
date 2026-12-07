@@ -14,12 +14,6 @@ pipeline {
                 sh 'javac Hello.java'
             }
         }
-
-        stage('Run') {
-            steps {
-                sh 'java Hello'
-            }
-        }
 	stage('Test') {
     		steps {
         	   sh 'echo "Testing Java application..."'
@@ -27,5 +21,10 @@ pipeline {
         	   sh 'echo "Test passed!"'
     	    }
 	}
+	stage('Run') {
+            steps {
+                sh 'java Hello'
+            }
+        }
     }
 }
